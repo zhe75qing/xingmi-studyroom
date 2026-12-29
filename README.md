@@ -15,7 +15,7 @@
 4. 切到 Anki 就能看到迷你自习室：拖标题栏移动，「—」收成写着「星」的悬浮球，点球展开，「↻」刷新，「×」或通知栏「关闭悬浮窗」结束。
 5. 导出 JSON / Anki CSV / 搭配卡 PNG 会保存到「下载 / 星米自习室」；导入备份、素材工坊等文件选择请在完整 App 里操作。
 
-小米 / HyperOS 如果一段时间后悬浮窗被系统收走，请在系统应用设置里允许「星米自习室」后台运行，并关闭省电限制。其他限制与排查见 [docs/ANDROID-OVERLAY.md](docs/ANDROID-OVERLAY.md)。
+小米 / HyperOS 如果一段时间后悬浮窗被系统收走，请在系统应用设置里允许「星米自习室」后台运行，并关闭省电限制。其他限制与排查见 [Android 悬浮窗版说明](https://zhe75qing.github.io/xingmi-studyroom/docs/ANDROID-OVERLAY.md)。
 
 ## 这个版本有什么
 
