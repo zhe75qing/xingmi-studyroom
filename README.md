@@ -1,33 +1,49 @@
 # 星米自习室 · Xingmi Studyroom
 
-把认真学习的时间换成星布币、裙子、发型与扭蛋惊喜的本地优先自习室。现在有两种使用方式：
+在线 PWA：<https://zhe75qing.github.io/xingmi-studyroom/>
 
-- **网页 PWA（手机 / 平板 / 电脑，立即可用）**：<https://zhe75qing.github.io/xingmi-studyroom/>
-- **Android 悬浮窗版（在 Anki 上面看见星米）**：到 [Releases](https://github.com/zhe75qing/xingmi-studyroom/releases/latest) 下载 `xingmi-studyroom-android-1.0.1.apk`，需要 Android 10 或更新版本。
+**Anki 桌面工作台 1.1.0**：下载 [`xingmi-workspace-anki-1.1.0.ankiaddon`](https://github.com/zhe75qing/xingmi-studyroom/raw/main/xingmi-workspace-anki-1.1.0.ankiaddon)
 
-> iPhone / iPad 不允许第三方 App 跨 App 悬浮窗，只能使用网页 PWA + 分屏 / 台前调度；这不是代码能绕过的限制。
+![星米工作台在 Anki 中的实际界面](https://zhe75qing.github.io/xingmi-studyroom/docs/images/anki-workbench-home.png)
 
-## 在 Anki 上看见星米（Android）
+## Anki 工作台
 
-1. 安装 APK，打开「星米自习室」，完成初始捏脸。
-2. 点右上角齿轮 →「设置」→「Anki 悬浮窗（Android）」→「开启 / 关闭 Anki 悬浮窗」。
-3. 首次会跳到系统的「显示在其他应用上层」页面；允许「星米自习室」后返回，小窗会自动出现。
-4. 切到 Anki 就能看到迷你自习室：拖标题栏移动，「—」收成写着「星」的悬浮球，点球展开，「↻」刷新，「×」或通知栏「关闭悬浮窗」结束。
-5. 导出 JSON / Anki CSV / 搭配卡 PNG 会保存到「下载 / 星米自习室」；导入备份、素材工坊等文件选择请在完整 App 里操作。
+把 Anki 主窗口变成一个像 Synapse（Anki 插件 `236979321`）一样的完整工作台：
 
-小米 / HyperOS 如果一段时间后悬浮窗被系统收走，请在系统应用设置里允许「星米自习室」后台运行，并关闭省电限制。其他限制与排查见 [Android 悬浮窗版说明](https://zhe75qing.github.io/xingmi-studyroom/docs/ANDROID-OVERLAY.md)。
+- **顶部保留** Anki 自带的牌组 / 添加 / 浏览 / 统计 / 同步栏，浏览、统计、添加仍打开 Anki 原生窗口
+- **左侧原生图标栏**：小屋、专注、衣橱、商店、扭蛋、设置、Anki；当前页面高亮
+- **全宽内容区**：首页仪表盘、番茄钟 / 专注、Anki 结算、衣橱 / 染色 / 素材工坊、商店、扭蛋、设置
+- 点左侧「Anki」回到 Anki 牌组列表；点「设置」直接打开工作台设置
+- JSON 备份直接保存到系统「下载」文件夹，并提示完整保存路径
 
-## 这个版本有什么
+### 安装
 
-- 完整 PWA：首次捏脸、专注计时（25 / 45 / 60 分钟）、手动打卡、Anki 快速记入 / CSV / 本机 AnkiConnect 只读、错题间隔复习、14 级成长、70 件换装收藏、染色台、套装、搭配卡 PNG、扭蛋、素材工坊、JSON 备份、离线缓存。
-- Android 原生壳：系统级悬浮窗（`TYPE_APPLICATION_OVERLAY`）、可拖动迷你 WebView、悬浮球、前台服务通知、应用内开关、原生文件导出。
-- 第一版奶油贴纸风界面保持不变；本次只增加 Android 入口与桥接，不改现有布局。
+1. 下载上面的 `.ankiaddon` 文件。
+2. 打开 Anki →「工具 → 插件 → 从文件安装…」→ 选择该文件 → 重启 Anki。
+3. 第一次进入仍需完成星米的 5 步捏脸引导；之后启动会自动显示工作台。
 
-## 已知限制
+也可以关闭 Anki，把插件文件夹手动放到 Anki 数据目录的 `addons21/xingmi_studyroom`。网页包的 `dist/` 目录里保留了同样的本地打包文件；仓库根目录提供可直接安装的 `.ankiaddon`。
 
-- Android APK 用系统 WebView 加载线上同一套页面，**首次打开需要联网**；之后会跟随线上版本更新，离线能力沿用网页的 Service Worker。
-- 本次完成了 APK 构建、签名、清单检查和浏览器模拟桥接测试，**尚未在 Android 真机上安装验证**；不同厂商对悬浮窗和后台的管控不同，需要安装后实际确认。
-- AnkiDroid API / ContentProvider 尚未接线；AnkiConnect 只适用于电脑端本机 Anki。
-- 角色、服装、背景等均为本项目原创占位素材，不包含其他游戏官方图片、角色或 Logo。
+**要求**：带 PyQt6-WebEngine 的 Anki 桌面版（已在 Windows / Anki 26.9.2 实测）。**AnkiDroid 和 iOS 版 Anki 不能加载桌面插件**。工作台使用独立 WebEngine 存档（Anki 数据目录下的 `xingmi_workspace_web`），和浏览器 PWA 的进度互不相通。
 
-版本：1.0.1 · Android versionCode 2 · minSdk 29 / targetSdk 34
+### 参考与许可
+
+交互布局思路参考 MIT 许可的 Synapse（Anki 插件 `236979321`）；本插件是独立实现，不含 Synapse 的代码、图像、声音、品牌素材或 AI 服务。
+
+## 网页 PWA 1.0.5
+
+同一套学习、换装、扭蛋和专注玩法也可以直接在浏览器里使用：
+
+- 支持手机 / 平板添加到主屏幕、离线缓存（Service Worker 联网优先、断网回退）
+- 专注计时 25 / 45 / 60 分钟、手动打卡、AnkiConnect 读取、CSV / 剪贴板导入、错题小测
+- 商店、衣橱、染色、套装卡、搭配卡 PNG、扭蛋与 SSR 保底
+- 设置里的 JSON 导出 / 导入、素材工坊、重新捏脸
+- 早期 Android 悬浮窗 APK 只在 v1.0.1 的 Release 中作为历史归档，已暂停；当前电脑端推荐使用上面的 Anki 工作台
+
+## 仓库文件
+
+- `xingmi-studyroom.zip`：GitHub Actions 解压到 `_site` 后发布到 GitHub Pages 的网站包；包含完整网页、README、`dist/` 安装包、文档与验收记录
+- `xingmi-workspace-anki-1.1.0.ankiaddon`：可直接安装的 Anki 插件
+- `.github/workflows/deploy.yml`：Pages 部署工作流
+
+详细安装、数据位置、技术结构与实测记录在网站包的 `docs/ANKI-WORKSPACE.md` 与 `docs/QA-WORKBENCH-1.1.0.md`，部署后可从 <https://zhe75qing.github.io/xingmi-studyroom/docs/ANKI-WORKSPACE.md> 查看。
